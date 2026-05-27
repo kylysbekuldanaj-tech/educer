@@ -1,0 +1,27 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Verify</title>
+</head>
+<body>
+
+<h1>Diploma Verification</h1>
+
+{% if diploma %}
+
+<p>Student: {{ diploma.student }}</p>
+<p>University: {{ diploma.university }}</p>
+<p>Diploma ID: {{ diploma.diploma_id }}</p>
+<p>Blockchain Hash: {{ diploma.hash }}</p>
+
+<h2 style="color:green;">VALID DIPLOMA</h2>
+
+{% else %}
+
+<h2 style="color:red;">INVALID DIPLOMA</h2>
+
+{% endif %}
+
+</body>
+</html>

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>EduCert Dashboard</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🎓 EduCert Dashboard</h1>
+
+<form action="/add_diploma" method="POST">
+
+<input
+type="text"
+name="student"
+placeholder="Student Name"
+required>
+
+<input
+type="text"
+name="university"
+placeholder="University"
+required>
+
+<input
+type="text"
+name="diploma_id"
+placeholder="Diploma ID"
+required>
+
+<button type="submit">
+
+Generate Diploma
+
+</button>
+
+</form>
+
+</div>
+
+{% for diploma in diplomas %}
+
+<div class="card"
+style="width:400px; text-align:center;">
+
+<h2>{{ diploma.student }}</h2>
+
+<p>🏫 {{ diploma.university }}</p>
+
+<p>🆔 {{ diploma.diploma_id }}</p>
+
+<p style="font-size:12px;
+word-break:break-all;">
+
+{{ diploma.hash }}
+
+</p>
+
+<img
+src="/{{ diploma.qr }}"
+width="170">
+
+<br><br>
+
+<a href="/verify/{{ diploma.diploma_id }}">
+
+<button>
+
+✅ Verify Diploma
+
+</button>
+
+</a>
+
+<br><br>
+
+<a href="/pdf/{{ diploma.diploma_id }}">
+
+<button>
+
+📄 Download PDF
+
+</button>
+
+</a>
+
+</div>
+
+{% endfor %}
+
+<div class="card"
+style="text-align:center; margin-top:20px; width:400px;">
+
+<h3>📞 Сұрақтарыңыз бар болса</h3>
+
+<p>WhatsApp арқылы хабарласыңыз</p>
+
+<a href="https://wa.me/7058518308"
+target="_blank">
+
+<button style="
+background:#25D366;
+width:100%;
+">
+
+💬 WhatsApp Chat
+
+</button>
+
+</a>
+
+</div>
+
+</body>
+
+</html>

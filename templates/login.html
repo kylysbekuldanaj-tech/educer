@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>EduCert Login</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>🔐 EduCert Login</h2>
+
+<form method="POST">
+
+<input
+type="email"
+name="email"
+placeholder="Email"
+required>
+
+<input
+type="password"
+name="password"
+placeholder="Password"
+required>
+
+<button type="submit">
+
+Login
+
+</button>
+
+</form>
+
+<br>
+
+<p style="text-align:center;">
+
+No account?
+
+<a href="/register">
+
+Register
+
+</a>
+
+</p>
+
+</div>
+
+<div class="card"
+style="text-align:center; margin-top:20px; width:400px;">
+
+<h3>📞 Сұрақтарыңыз бар болса</h3>
+
+<p>WhatsApp арқылы хабарласыңыз</p>
+
+<a href="https://wa.me/7058518308"
+target="_blank">
+
+<button style="
+background:#25D366;
+width:100%;
+">
+
+💬 WhatsApp Chat
+
+</button>
+
+</a>
+
+</div>
+
+</body>
+
+</html>
